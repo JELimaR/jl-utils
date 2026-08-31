@@ -1,10 +1,22 @@
 
-node_modules/*
-src/*
-scripts/*
-.git/*
-.eslintrc.json
-.gitignore
-tsconfig.json
+# Código fuente
+src/
 
-*/test/*
+# Pruebas y herramientas de desarrollo
+__tests__/
+*.test.ts
+*.spec.ts
+vitest.config.ts
+
+# Scripts internos de construcción y limpieza
+scripts/
+
+# Entornos y configuración de IDEs / plataformas
+.vscode/
+.replit
+.github/
+
+# Archivos de log, temporales y salidas auxiliares
+*.log
+app.log
+.png
