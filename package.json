@@ -1,14 +1,14 @@
 {
   "name": "jl-utlts",
   "version": "2.0.0",
-  "description": "",
+  "description": "Utilidades genéricas y reutilizables: azar reproducible y derivable por clave, rangos, elección ponderada, estadística, árboles, grafos, vectores y matrices.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "npm run clean && tsc",
     "clean": "node ./scripts/clean.js",
     "dev:tsc": "tsc --watch",
     "dev:nodemon": "nodemon ./dist/index.js ",
@@ -18,10 +18,18 @@
   },
   "author": "JELimaR",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JELimaR/jl-utils.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JELimaR/jl-utils/issues"
+  },
+  "homepage": "https://github.com/JELimaR/jl-utils#readme",
   "devDependencies": {
     "@types/node": "^22.10.0",
     "nodemon": "^3.1.14",
     "typescript": "~5.4.5",
-    "vitest": "^2.1.0"
+    "vitest": "^3.2.7"
   }
 }
