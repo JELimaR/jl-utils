@@ -11,7 +11,8 @@
 | `WeightedRandom` | **nuevo** |
 | `Statistics` | **nuevo** |
 | `RandomNumberGenerator` | **eliminado** (lo reemplaza `RandomSource`) |
-| `Graph`, `Matrix/Vector` | pendiente (ver abajo) |
+| `Graph` | **nuevo** |
+| `Vector`, `Matrix` | **nuevos** |
 
 Todas las funciones que usan azar reciben un `randFunction: () => number` con el
 contrato de `Math.random()` (valores en `[0, 1)`), y `Math.random` es el valor por
@@ -26,6 +27,24 @@ WeightedRandom.choose(entries, draw.next);
 Range.randomInt(1, 6, draw.next);
 CollectionsUtilsFunctions.getInstance().shuffled({ array, randFunction: draw.next });
 ```
+
+## Graph, Vector y Matrix
+
+```ts
+const deps = new Graph<{ id: string }>({ directed: true });   // por defecto: no dirigido
+deps.addNode({ id: 'utils' }).addNode({ id: 'core' }).addEdge('utils', 'core');
+deps.topologicalSort();            // ['utils', 'core']
+deps.shortestPath('utils', 'core'); // { path, distance } (Dijkstra, pesos >= 0)
+// también: neighbors, inNeighbors, degree, bfs, dfs, connectedComponents, hasCycle
+
+const v = Vector.of(3, 4);          // inmutable, n dimensiones
+v.norm(); v.normalize(); v.dot(w); v.cross(w) /* 3D */; v.angle(w); v.lerp(w, t);
+
+const m = new Matrix([[1, 2], [3, 4]]);   // inmutable
+m.multiply(m); m.multiplyVector(v); m.transpose(); m.determinant(); m.inverse();
+```
+
+Graph recorre todo en orden de inserción, así que los resultados son deterministas.
 
 ## Migración desde 1.x
 

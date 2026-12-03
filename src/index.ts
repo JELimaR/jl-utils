@@ -29,3 +29,18 @@ export {
 export {
   default as Statistics
 } from './Utils/Statistics';
+
+export {
+  default as Graph,
+  type IGraphEdge,
+  type IGraphPath,
+  type IGraphOptions
+} from './Utils/Graph';
+
+export {
+  default as Vector
+} from './Utils/Vector';
+
+export {
+  default as Matrix
+} from './Utils/Matrix';
