@@ -1,5 +1,52 @@
+# jl-utlts 2.0.0
+
+## Estado
+
+| Módulo | Estado |
+| ------ | ------ |
+| `Tree` | sin cambios |
+| `CollectionsUtilsFunctions` | sin cambios |
+| `RandomSource` (`createRandomSource`, `hashSeed`, `gaussian`, `IRandomSource`) | **nuevo**: viene de `jl-sprt-core/src/Random.ts`, mismas secuencias |
+| `Range` | **nuevo** |
+| `WeightedRandom` | **nuevo** |
+| `Statistics` | **nuevo** |
+| `RandomNumberGenerator` | **eliminado** (lo reemplaza `RandomSource`) |
+| `Graph`, `Matrix/Vector` | pendiente (ver abajo) |
+
+Todas las funciones que usan azar reciben un `randFunction: () => number` con el
+contrato de `Math.random()` (valores en `[0, 1)`), y `Math.random` es el valor por
+defecto. `IRandomSource.next` cumple ese contrato, así que cualquier fuente se puede
+pasar directamente:
+
+```ts
+const world = createRandomSource(123);
+const draw = world.fork('cup').fork('draw');
+
+WeightedRandom.choose(entries, draw.next);
+Range.randomInt(1, 6, draw.next);
+CollectionsUtilsFunctions.getInstance().shuffled({ array, randFunction: draw.next });
+```
+
+## Migración desde 1.x
+
+`RandomNumberGenerator` ya no existe:
+
+| 1.x | 2.0.0 |
+| --- | ----- |
+| `RandomNumberGenerator.makeRandomFloat(seed)` | `createRandomSource(seed).next` |
+| `RandomNumberGenerator.makeRandomInt(seed)` → `rand(N)` | `Range.randomInt(0, N - 1, source.next)` |
+| `setSeeder(seed)` + `nextSeed()` (estado global) | `source.fork(key)`: una semilla hija por clave, sin estado global |
+
+**Atención:** el generador es otro, así que la misma semilla da **otra secuencia**.
+Todo lo que se haya generado con una semilla en 1.x (idiomas, mapas, etc.) sale
+distinto después de migrar.
+
+`createRandomSource` acepta cualquier número finito (también no enteros) o string
+como semilla.
 
 ---
+
+# Propuesta original
 
 ## ¿Qué agregaría a `jl-utils`?
 
@@ -7,7 +54,7 @@ Por lo que ya tienes, veo **cuatro grupos naturales**:
 
 ### 1. `RandomNumberGenerator`
 
-Ya lo tienes.
+Ya lo tienes. (En 2.0.0 lo reemplaza `RandomSource`.)
 
 Relacionado con:
 

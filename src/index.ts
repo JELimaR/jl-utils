@@ -10,5 +10,22 @@ export {
 } from './Utils/CollectionsUtilsFunctions';
 
 export {
-  default as RandomNumberGenerator
-} from './Utils/RandomNumberGenerator';
+  createRandomSource,
+  hashSeed,
+  gaussian,
+  type IRandomSource
+} from './Utils/RandomSource';
+
+export {
+  default as Range
+} from './Utils/Range';
+
+export {
+  default as WeightedRandom,
+  type IWeightedEntry,
+  type IWeightedChooseEntry
+} from './Utils/WeightedRandom';
+
+export {
+  default as Statistics
+} from './Utils/Statistics';
